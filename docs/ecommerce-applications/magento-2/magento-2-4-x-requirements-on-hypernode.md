@@ -1,9 +1,9 @@
 ---
 myst:
   html_meta:
-    description: Which PHP, MySQL, OpenSearch, Valkey, Varnish, nginx and Composer versions
-      your Magento 2.4.x release needs, which Hypernode settings provide them, and which
-      requirements are met and which are not yet available on Hypernode.
+    description: Which PHP, MySQL, OpenSearch, Valkey, Varnish, nginx and Composer
+      versions your Magento 2.4.x release needs, which Hypernode settings provide
+      them, and which requirements are met and which are not yet available on Hypernode.
     title: Magento 2.4.x requirements | Hypernode Documentation
 ---
 
@@ -59,8 +59,10 @@ Items in progress appear in [changelog.hypernode.com](https://changelog.hypernod
 - nginx runs 1.22.1 as part of the managed platform image and has no setting; a newer nginx arrives automatically with a future platform update and, as far as we can assess, does not block 2.4.9.
 
 - `rabbitmq_enabled` turns RabbitMQ on (on plans that support it); the version is not selectable, and a delayed message exchange plugin has its own toggle ([how to run RabbitMQ](../../best-practices/database/how-to-run-rabbitmq-on-hypernode.md)).
-    - Adobe requires RabbitMQ 4.3 (or ActiveMQ Artemis 2) for 2.4.5 through 2.4.9, and RabbitMQ 3.9 or 3.13 for 2.4.4; ActiveMQ Artemis is not offered.
-    - Enable it only for queue consumers (B2B, MediaGallery, async operations).
+
+  - Adobe requires RabbitMQ 4.3 (or ActiveMQ Artemis 2) for 2.4.5 through 2.4.9, and RabbitMQ 3.9 or 3.13 for 2.4.4; ActiveMQ Artemis is not offered.
+  - Enable it only for queue consumers (B2B, MediaGallery, async operations).
+
 - Legacy engines remain selectable for older setups: Elasticsearch 5.2, 6.x and 7.x (8 is not offered; OpenSearch covers the same requirements).
 
 (magento-2-4-x-database-note)=
@@ -81,15 +83,15 @@ Getting to MySQL 8.4 for 2.4.7 and higher:
 
 - Before the switch to 8.4, every MySQL user must use the `caching_sha2_password` authentication plugin, otherwise the platform refuses the upgrade. Find the exceptions with:
 
-    ```sql
-    SELECT user, host, plugin FROM mysql.user WHERE plugin != 'caching_sha2_password';
-    ```
+  ```sql
+  SELECT user, host, plugin FROM mysql.user WHERE plugin != 'caching_sha2_password';
+  ```
 
-    and convert them with:
+  and convert them with:
 
-    ```sql
-    ALTER USER 'user'@'host' IDENTIFIED WITH caching_sha2_password BY '<password>';
-    ```
+  ```sql
+  ALTER USER 'user'@'host' IDENTIFIED WITH caching_sha2_password BY '<password>';
+  ```
 
 - The switch briefly restarts MySQL. Take a snapshot right before, with the shop in maintenance mode, using `hypernode-systemctl create_backup`. Afterwards you can only roll back by restoring that snapshot: moving from 8.4 back to 8.0 is not possible.
 
@@ -107,13 +109,13 @@ app@abcdef-example-magweb-cmbl:~$ hypernode-systemctl settings valkey_enabled tr
 app@abcdef-example-magweb-cmbl:~$ hypernode-systemctl settings composer_version <composer>
 ```
 
-| Release | PHP (`php_version`) | MySQL (`mysql_version`) | OpenSearch (`opensearch_version`) | Composer (`composer_version`) |
-| --- | --- | --- | --- | --- |
-| 2.4.9 | 8.5 | 8.4 | 3.3 | 2.10 |
-| 2.4.8-p5 | 8.4 | 8.4 | 3.3 | 2.10 |
-| 2.4.7-p10 | 8.3 | 8.4 | 3.3 (2.19 also satisfies) | 2.10 |
-| 2.4.6-p15 | 8.2 | 8.0 | 2.19 (3.3 also satisfies) | 2.2 |
-| 2.4.5-p17 and 2.4.4-p18 | 8.1 | 8.0 | 2.19 | 2.2 |
+| Release                 | PHP (`php_version`) | MySQL (`mysql_version`) | OpenSearch (`opensearch_version`) | Composer (`composer_version`) |
+| ----------------------- | ------------------- | ----------------------- | --------------------------------- | ----------------------------- |
+| 2.4.9                   | 8.5                 | 8.4                     | 3.3                               | 2.10                          |
+| 2.4.8-p5                | 8.4                 | 8.4                     | 3.3                               | 2.10                          |
+| 2.4.7-p10               | 8.3                 | 8.4                     | 3.3 (2.19 also satisfies)         | 2.10                          |
+| 2.4.6-p15               | 8.2                 | 8.0                     | 2.19 (3.3 also satisfies)         | 2.2                           |
+| 2.4.5-p17 and 2.4.4-p18 | 8.1                 | 8.0                     | 2.19                              | 2.2                           |
 
 - `valkey_enabled true` applies to every line.
 - The commands do not cover Varnish and nginx: they stay on 7.x and 1.22.1, the newest versions Hypernode offers ([how to enable Varnish](../../hypernode-platform/varnish/how-to-enable-varnish-on-hypernode.md)).
@@ -123,9 +125,9 @@ app@abcdef-example-magweb-cmbl:~$ hypernode-systemctl settings composer_version 
 ## Before you upgrade
 
 1. Try the upgrade on a test copy first: [Hypernode Brancher](../../hypernode-platform/tools/hypernode-brancher.md) creates a temporary copy of your Hypernode where you can change the stack and run the upgrade without touching the live shop (available on Falcon and Eagle plans). If it works there, the versions that are older than Adobe currently lists (Valkey 8.1, Varnish 7.x, nginx 1.22.1) also work for your shop.
-2. Match the stack to your target release with the `hypernode-systemctl settings` commands above, starting with the database and PHP.
-3. Check Adobe's requirements page close to your upgrade date; it changes with every Magento patch release.
-4. Check [changelog.hypernode.com](https://changelog.hypernode.com) for the availability of Valkey 9, Varnish 8 and nginx 1.30.
-5. Run the upgrade itself per [the Magento 2 upgrade guide](how-to-update-magento-2.md), and verify the versions afterwards: `php -v`, `mysql --version`, `composer --version`, and the cache backend in `app/etc/env.php`.
+1. Match the stack to your target release with the `hypernode-systemctl settings` commands above, starting with the database and PHP.
+1. Check Adobe's requirements page close to your upgrade date; it changes with every Magento patch release.
+1. Check [changelog.hypernode.com](https://changelog.hypernode.com) for the availability of Valkey 9, Varnish 8 and nginx 1.30.
+1. Run the upgrade itself per [the Magento 2 upgrade guide](how-to-update-magento-2.md), and verify the versions afterwards: `php -v`, `mysql --version`, `composer --version`, and the cache backend in `app/etc/env.php`.
 
 If a requirement you need is not available on Hypernode, contact our support team. We can go through your current stack and the upgrade you are planning with you.
