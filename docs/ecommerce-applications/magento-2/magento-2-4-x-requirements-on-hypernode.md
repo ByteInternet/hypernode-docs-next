@@ -21,7 +21,7 @@ Adobe publishes separate requirement tables for Commerce on Cloud and for on-pre
 
 For each release line, the table lists the versions Adobe names for the latest patch release. When Adobe lists multiple versions, any of them satisfies the requirement.
 
-| Component          | Hypernode offers           | 2.4.4-p18      | 2.4.5-p17       | 2.4.6-p15       | 2.4.7-p10             | 2.4.8-p5     | 2.4.9       |
+| Component          | Hypernode offers           | 2.4.4          | 2.4.5           | 2.4.6           | 2.4.7                 | 2.4.8        | 2.4.9       |
 | ------------------ | -------------------------- | -------------- | --------------- | --------------- | --------------------- | ------------ | ----------- |
 | PHP                | 8.1, 8.2, 8.3, 8.4, 8.5    | ✓ 8.1          | ✓ 8.1           | ✓ 8.2, 8.1      | ✓ 8.3, 8.2            | ✓ 8.4, 8.3   | ✓ 8.5       |
 | Database           | MySQL 8.0, 8.4             | ✗ MariaDB 10.6 | ✗ MariaDB 10.11 | ✗ MariaDB 10.11 | ✗ MariaDB 10.11, 11.8 | ✓ MySQL 8.4  | ✓ MySQL 8.4 |
@@ -109,13 +109,13 @@ app@abcdef-example-magweb-cmbl:~$ hypernode-systemctl settings valkey_enabled tr
 app@abcdef-example-magweb-cmbl:~$ hypernode-systemctl settings composer_version <composer>
 ```
 
-| Release                 | PHP (`php_version`) | MySQL (`mysql_version`) | OpenSearch (`opensearch_version`) | Composer (`composer_version`) |
-| ----------------------- | ------------------- | ----------------------- | --------------------------------- | ----------------------------- |
-| 2.4.9                   | 8.5                 | 8.4                     | 3.3                               | 2.10                          |
-| 2.4.8-p5                | 8.4                 | 8.4                     | 3.3                               | 2.10                          |
-| 2.4.7-p10               | 8.3                 | 8.4                     | 3.3 (2.19 also satisfies)         | 2.10                          |
-| 2.4.6-p15               | 8.2                 | 8.0                     | 2.19 (3.3 also satisfies)         | 2.2                           |
-| 2.4.5-p17 and 2.4.4-p18 | 8.1                 | 8.0                     | 2.19                              | 2.2                           |
+| Release      | PHP (`php_version`) | MySQL (`mysql_version`) | OpenSearch (`opensearch_version`) | Composer (`composer_version`) |
+| ------------ | ------------------- | ----------------------- | --------------------------------- | ----------------------------- |
+| 2.4.9        | 8.5                 | 8.4                     | 3.3                               | 2.10                          |
+| 2.4.8        | 8.4                 | 8.4                     | 3.3                               | 2.10                          |
+| 2.4.7        | 8.3                 | 8.4                     | 3.3 (2.19 also satisfies)         | 2.10                          |
+| 2.4.6        | 8.2                 | 8.0                     | 2.19 (3.3 also satisfies)         | 2.2                           |
+| 2.4.5, 2.4.4 | 8.1                 | 8.0                     | 2.19                              | 2.2                           |
 
 - `valkey_enabled true` applies to every line.
 - The commands do not cover Varnish and nginx: they stay on 7.x and 1.22.1, the newest versions Hypernode offers ([how to enable Varnish](../../hypernode-platform/varnish/how-to-enable-varnish-on-hypernode.md)).
