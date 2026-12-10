@@ -26,20 +26,20 @@ Keep in mind:
 - Your staging environment **shares resources** (disk, CPU, memory) with your production site. If you want to do things such as automated load tests, it is recommended to order a [development plan](../../hypernode-platform/tools/how-to-use-hypernode-development-plans.md) instead, so your production site will not be affected.
 - We don't recommend creating hardlinks from your production media folder to your staging media folder as our backup mechanism does not cope well with hardlinks.
 
-## How Does it Work
+## How Does It Work
 
-A second document root (/data/web/staging) is provided and supports all defined vhosts (notably: every SSL vhost). It is reachable on port 8888 and 8880 (http) and 8443 (https).
+A second document root (`/data/web/staging`) is provided and supports all defined vhosts (notably: every SSL vhost). It is reachable on ports 8888 and 8880 (HTTP) and 8443 (HTTPS).
 
-For Nginx configuration (in /data/web/nginx/\*), the following rules apply:
+For Nginx configuration (in `/data/web/nginx/*`), the following rules apply:
 
-- http.\* files are included only once in HTTP context
-- server.\* files are included in every vhost
-- public.\* files are ONLY included in the production vhosts
-- staging.\* files are ONLY included in the staging vhosts
+- `http.*` files are included only once in HTTP context
+- `server.*` files are included in every vhost
+- `public.*` files are ONLY included in the production vhosts
+- `staging.*` files are ONLY included in the staging vhosts
 
-This has two distinct advantages. First, there's no need to change DNS, so its very easy to send your customer a link and it just works. Second, SSL certificates will work the same without warning.
+This has two distinct advantages. First, there's no need to change DNS, so it's very easy to send your customer a link and it just works. Second, SSL certificates will work the same without warning.
 
-Remember that you will need to update the base_url for every storefront (with the new port number). You would have to update the config anyway, as you will likely require a separate database for MySQL and Redis. See below for a simple command.
+Remember that you will need to update the `base_url` for every storefront (with the new port number). You would have to update the config anyway, as you will likely require a separate database for MySQL and Redis. See below for a simple command.
 
 ## How to Make a Copy of a Live Site
 
@@ -171,9 +171,9 @@ ln -sf /data/web/magento2_staging/some_file /data/web/magento2_staging/some_othe
 
 Now you should be able to reach your Magento 2 staging environment on `http://example.hypernode.io:8888`
 
-### How to Limit Access to a Staging Environment
+## How to Limit Access to a Staging Environment
 
-If you want to restrict access, you can do so by editing /data/web/nginx/staging.access. There are two options.
+If you want to restrict access, you can do so by editing `/data/web/nginx/staging.access`. There are two options.
 
 - Restrict by IP, use this code:
 
@@ -189,22 +189,19 @@ auth_basic "Restricted area";
 auth_basic_user_file /data/web/htpasswd-staging;
 ```
 
-And run this command to add a Hypernode/Hypernode user for the staging environment:
+Run this command to create the password file and add the first user for the staging environment (you will be prompted for a password):
 
 ```bash
-htpasswd -bc /data/web/htpasswd-staging hypernode hypernode
+htpasswd -c /data/web/htpasswd-staging <username>
 ```
+
+To add more users, run the command again without the `-c` flag, otherwise you overwrite the existing file.
 
 Read more [here](../../hypernode-platform/nginx/how-to-protect-your-magento-store-with-a-password-in-nginx.md) about using HTTP basic authentication on Hypernode.
 
 ## Nginx Configuration
 
-To make config adjustments that are only active in the staging environment, use Nginx config files starting with staging. (For example staging.rewrites instead of server.rewrites)
-
-all configuration files for Nginx in /data/web/nginx starting with "staging." will only be included in the staging server block.
-
-_Files starting with "public." will be included in the public environment only.
-Files starting with "server." will be included in both the public and the staging environment._
+To make configuration adjustments that are only active in the staging environment, use Nginx configuration files starting with `staging.` (for example `staging.rewrites` instead of `server.rewrites`). The include rules for the different prefixes are described in [How Does It Work](#how-does-it-work).
 
 ## Staging Environment and Varnish
 
@@ -249,9 +246,9 @@ So now we want to set this to: `root /data/web/example_staging;` and save the fi
 
 ### Do You Have Enough Disk Space?
 
-If you don't import log and report tables, it will save you a lot. Use [**this script**](https://gist.github.com/hn-support/be909515580cd08bd23a45dc561c3b78#file-check-enough-space-sh%5B/embed%5D) to check whether you have enough space to make a copy of your live site.
+If you don't import log and report tables, it will save you a lot. Use [**this script**](https://gist.github.com/hn-support/be909515580cd08bd23a45dc561c3b78#file-check-enough-space-sh) to check whether you have enough space to make a copy of your live site.
 
-To use this script, save it in your home directory on the Hypernode and execute with `bash scriptname.`
+To use this script, save it in your home directory on the Hypernode and execute with `bash scriptname`.
 
 ### Find and Remove Hardlinks
 
@@ -265,7 +262,7 @@ find /data/web/ -type f -links +1
 
 ### External Module Crashes on Different base_url?
 
-The updated base_url will possibly conflict with external modules that use the base_url (with the new port) as license key. Usually, you can fix this by updating the module or asking the vendor to add your staging base_url to the license check.
+The updated `base_url` will possibly conflict with external modules that use the `base_url` (with the new port) as license key. Usually, you can fix this by updating the module or asking the vendor to add your staging `base_url` to the license check.
 
 ### Product Feeds Pushed for Staging Environment
 
