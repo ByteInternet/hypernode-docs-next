@@ -263,7 +263,7 @@ Add suspicion weight for traffic from a specific country:
     all:
       - '"X-Country-Code" in headers'
       - 'headers["X-Country-Code"] in ["BY", "RU"]'
-  weigh:
+  weight:
     adjust: 10
 ```
 
