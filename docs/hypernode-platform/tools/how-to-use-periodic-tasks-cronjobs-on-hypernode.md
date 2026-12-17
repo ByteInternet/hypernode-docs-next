@@ -27,6 +27,7 @@ This is recommended for every installation! Log in using SSH and run `crontab -e
 # Run the Magento cron every 5 minutes, skip if previous run is still
 # busy, and mail any output to my@email.com
 # MAILTO=your@email.com # Uncomment to receive the error output on your own email address
+# MAILFROM=cron@example.com # Uncomment together with MAILTO, use an address on your own domain
 */5 * * * * flock -n ~/.cron.lock php /data/web/public/cron.php
 ```
 
@@ -199,7 +200,7 @@ Or alternatively if you want all the settings you use in the shell, source your 
 */5 * * * * source /data/web/.bashrc && cp $HOME/somefile $HOME/public/exports
 ```
 
-You can set things like `MAILTO=`, `SHELL=` or `PATH=` and other environment variables the shell uses.
+You can set things like `MAILTO=`, `MAILFROM=`, `SHELL=` or `PATH=` and other environment variables the shell uses.
 
 For example:
 
@@ -234,6 +235,13 @@ Many users will add `2> /dev/null` or `2>&1 > /dev/null` to their cronjobs, redi
 If you use this option, you will never see the error output the job creates.
 
 To check whether a job generates error output, redirect output to standard out and let cron mail it’s output by setting a `MAILTO` variable containing your email address. This will send all output of the cronjob to your email address.
+
+Set `MAILFROM` to an address on a domain of your own as well. Without it the mail has no valid `From` address and is [discarded](../email/policy-for-sending-email-on-hypernode.md#a-from-address-on-your-own-domain) instead of sent:
+
+```text
+MAILTO=your@email.com
+MAILFROM=cron@example.com
+```
 
 If you only want to receive a mail when the jobs fails, use `chronic`. This lovely tool only returns output when the exit code is not 0, therefor only sending the output to cron when the job did not succeed.
 
