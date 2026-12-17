@@ -26,6 +26,8 @@ If the IP address of your Hypernode is not included in this record, please send 
 
 If you send your emails using a PHP script, the default return-path will be noreply@hypernode.io. This email address will be seen as possible spam address, so you have to change this into something else (e.g. noreply@example.tld) or change it into the email address you also use in your Magento installation. We would advise you to use a valid email address. If the recipient is using SAV (Sender Address Verification), and the email address is not reachable, then a spamfilter could see this as a spam message.
 
+Email without a `From` address on a domain of your own is not sent at all, see our [email policy](../../hypernode-platform/email/policy-for-sending-email-on-hypernode.md#a-from-address-on-your-own-domain).
+
 More information about setting your return-path for [Magento 1](../../ecommerce-applications/magento-1/how-to-set-the-return-path-for-a-magento-1-shop.md) and [Magento 2](../../ecommerce-applications/magento-2/how-to-set-the-return-path-for-a-magento-2-shop.md).
 
 ## Check If Your Hypernode Is Listed on a Blacklist

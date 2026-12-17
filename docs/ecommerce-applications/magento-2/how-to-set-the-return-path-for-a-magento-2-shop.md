@@ -17,6 +17,8 @@ redirect_from:
 
 When you send emails from your Magento shop with no `return-path` set, the `return-path` will default to noreply@hypernode.io. This email address may be recognised as a spam address by spam filters, as it is a very generic email used on all Hypernodes with the same email configuration.
 
+Email without a `From` address on a domain of your own is not sent at all, see our [email policy](../../hypernode-platform/email/policy-for-sending-email-on-hypernode.md#a-from-address-on-your-own-domain).
+
 To avoid outgoing email being detected as spam, you should change the email `return-path` for your outgoing email to a valid email address (e.g. sales@example.tld) which can be managed with your own SPF settings.
 
 If the recipient is using SAV (Sender Address Verification), and the email address is not reachable, or the SPF record does not match the email source, a spamfilter could see this as a spam message.
