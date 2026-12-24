@@ -8,9 +8,13 @@ myst:
 
 # Enable alternative PHP versions
 
-Please note that this feature is only supported on Debian Bookworm and the feature is disabled by default.
-Please contact our support department if your Hypernode is not on Debian Bookworm or you want to make use of this feature.
-We will enable it for your Hypernode and you can start using it using the CLI.
+Please note that this feature is only supported on Debian Bookworm. Please contact our support department if your Hypernode is not on Debian Bookworm yet.
+
+Alternative PHP versions are disabled by default. You can enable the feature yourself using the `hypernode-systemctl` command:
+
+```bash
+hypernode-systemctl settings enable_alternative_php_versions True
+```
 
 # How to use alternative PHP versions
 
