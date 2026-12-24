@@ -30,6 +30,18 @@ This means effectively that all email coming from your Hypernode will be stored 
 
 ## Mail Policies
 
+### A From Address on Your Own Domain
+
+Your Hypernode only sends email that has a `From` address on a domain of your own. Email without a `From` header, or with a `From` address ending in `hypernode.io`, is discarded on the Hypernode. It never reaches the recipient and it does not show up in your email queue.
+
+This affects:
+
+- Cronjob output that is mailed through `MAILTO`. Set `MAILFROM` in your crontab as well, see [the cron documentation](../tools/how-to-use-periodic-tasks-cronjobs-on-hypernode.md#verify-the-cron-output).
+- PHP `mail()` calls without a `From` header. Add the header in your code, or set the [return-path override](../../ecommerce-applications/magento-2/how-to-set-the-return-path-for-a-magento-2-shop.md#our-fix-for-hypernode-customers).
+- Bounce messages that are generated on the Hypernode itself.
+
+The domain you send from needs the [DNS records for outgoing email](how-to-set-up-your-dns-for-outgoing-email.md).
+
 ### Confirmed Receiver and Opt-In
 
 Sending commercial or charity emails to companies and individuals that did not explicitly agreed to receiving emails is [prohibited by Dutch law](https://www.acm.nl/nl/onderwerpen/telecommunicatie/internet/spam/).
