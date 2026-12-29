@@ -54,7 +54,7 @@ Keep in mind that botstopper is only active for HTTPS domains, because it uses t
 
 ## Choose an AI Policy
 
-Botstopper has three AI policies. The default policy is `aggressive`.
+Botstopper has three AI policies. The default policy is `moderate`.
 
 ```bash
 hypernode-systemctl settings botstopper_ai_policy aggressive
