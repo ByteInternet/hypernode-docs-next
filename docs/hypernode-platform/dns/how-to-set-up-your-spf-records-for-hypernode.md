@@ -158,6 +158,7 @@ We list a few that can help you solving SPF problems:
 
 - [Kittermans SPF validation](https://www.kitterman.com/spf/validate.html) – This is the first SPF checker ever, and still well known for it’s completeness
 - [The SPF Check @ MX Toolbox](https://mxtoolbox.com/spf.aspx)– This is the most complete online email utility
+- [QuorumProof SPF Record Checker](https://quorumproof.com/tools/spf-checker/) - Checks published SPF TXT records, includes, redirect, and the final all rule, and lets you validate a draft locally before publishing DNS changes
 
 ## Differences compared to DKIM
 
