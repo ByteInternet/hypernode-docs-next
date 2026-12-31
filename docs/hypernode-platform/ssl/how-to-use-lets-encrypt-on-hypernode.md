@@ -71,3 +71,35 @@ rm -rf /data/web/certs dehydrated -c
 ```bash
 /usr/bin/dehydrated --register --accept-terms
 ```
+
+### Renewal Fails With a 403 Because of a Country Block or Bot Rule
+
+Let's Encrypt renewal can fail with a 403 when a country block or bot rule stops one of its validation requests. Let's Encrypt validates from several countries at once, so allowing only your own country isn't enough.
+
+Check which validation requests reached your Hypernode:
+
+```bash
+grep acme-challenge /var/log/nginx/access.log
+```
+
+A 403 in this log means the block is in Nginx. If the renewal reports a 403 but the log only shows 200s for that attempt, the block sits in front of your Hypernode, for example in Cloudflare. In Cloudflare, go to **Security** > **Analytics** > **Events** and filter on the path `acme-challenge`.
+
+#### Allowing validation in Cloudflare
+
+Create a custom rule with this expression and the action **Skip** > **All remaining custom rules**, and place it first in the list:
+
+```text
+starts_with(http.request.uri.path, "/.well-known/acme-challenge/")
+```
+
+#### Allowing validation in an Nginx country block
+
+If you use a [country block](../nginx/how-to-block-your-webshop-for-specific-countries.md) in `/data/web/nginx/server.countries_block`, add this exception above `if ($block_country = yes)`:
+
+```nginx
+if ($request_uri ~ "^/\.well-known/acme-challenge/") {
+    set $block_country no;
+}
+```
+
+Separate files that return a 403 directly, such as `server.block_sg`, ignore this exception. If the country is already in your country block, comment out the rule in that file, or it keeps blocking the validation. See [Removing an automatic country block](../nginx/how-to-block-your-webshop-for-specific-countries.md#removing-an-automatic-country-block).

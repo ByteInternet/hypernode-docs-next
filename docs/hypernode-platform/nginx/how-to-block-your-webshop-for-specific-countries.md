@@ -38,6 +38,8 @@ if ($block_country = yes) {
 }
 ```
 
+**Please note:** Let's Encrypt validates certificates from several countries at once. A country block can therefore make certificate renewal fail with a 403. See [Renewal fails with a 403 because of a country block or bot rule](../ssl/how-to-use-lets-encrypt-on-hypernode.md#renewal-fails-with-a-403-because-of-a-country-block-or-bot-rule) for how to exempt validation requests.
+
 Alternatively you can rewrite the request inside `http.countries_map` and upload a static `access_denied_for_country.html` page.
 
 ```nginx
