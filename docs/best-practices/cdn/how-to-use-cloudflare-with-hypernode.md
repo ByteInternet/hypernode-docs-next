@@ -64,6 +64,14 @@ For example have a look at [our documentation about blocking or whitelisting IPâ
 
 Another option is to configure a blocklist in the [Cloudflare Admin](https://www.cloudflare.com/a/login).
 
+## Blocking Requests That Bypass Cloudflare
+
+Attackers do not need to reach your shop through Cloudflare. Internet-wide scans and old DNS records can reveal the IP address of your Hypernode, and requests sent straight to your origin skip the protection and caching of Cloudflare entirely.
+
+To reject these requests, require a secret request header that only Cloudflare adds. See [Block Requests That Bypass Cloudflare With a Secret Header](how-to-block-requests-that-bypass-cloudflare-with-a-secret-header.md).
+
+An alternative is [Authenticated Origin Pulls](../../hypernode-platform/ssl/how-to-use-a-custom-ssl-certificate-on-hypernode.md#restrict-origin-access-with-authenticated-origin-pulls), where your Hypernode verifies the client certificate Cloudflare presents. Both methods can be combined.
+
 ## 520 Errors From Cloudflare
 
 It can happen that Cloudflare returns a 520 error stating "Web server is returning an unknown error".
