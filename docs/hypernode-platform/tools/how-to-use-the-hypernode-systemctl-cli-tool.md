@@ -194,6 +194,8 @@ Our Hypernode-vpn solution implements a standard OpenVPN TLS tunnel to the Hyper
 
 Indicates if this node has a return-path set. When you send emails from your Magento shop with no return-path set, the return-path will default to noreply@hypernode.io. This email address may be recognised as a spam address by spam filters, as it is a very generic email used on all Hypernodes without same email configuration.
 
+Email without a `From` address on a domain of your own is not sent at all, see our [email policy](../email/policy-for-sending-email-on-hypernode.md#a-from-address-on-your-own-domain).
+
 Check out [this article](../../ecommerce-applications/magento-2/how-to-set-the-return-path-for-a-magento-2-shop.md) for more information.
 
 ### Password Auth
