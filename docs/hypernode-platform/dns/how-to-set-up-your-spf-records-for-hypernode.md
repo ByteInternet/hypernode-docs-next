@@ -152,10 +152,11 @@ Which in this case returns 2 TXT records, of which one is the SPF record:
 ## Troubleshooting
 
 Debugging SPF issues can be hard, as the only way of finding information about whether your SPF is correct, is by digging through the mail headers of your received and sent emails.
-Luckily there are several third party services and analysis tools available to assist you in creating and maintaining your SPF record.
+Luckily there are several tools available to assist you in creating and maintaining your SPF record, including our own DNS Check.
 
 We list a few that can help you solving SPF problems:
 
+- [Hypernode DNS Check](https://my.hypernode.com/dns/check/) – Our own check in the Control Panel, which verifies whether your SPF record includes Hypernode. See [How to use the DNS Check](../../services/control-panel/how-to-use-the-dns-check.md).
 - [Kittermans SPF validation](https://www.kitterman.com/spf/validate.html) – This is the first SPF checker ever, and still well known for it’s completeness
 - [The SPF Check @ MX Toolbox](https://mxtoolbox.com/spf.aspx)– This is the most complete online email utility
 
