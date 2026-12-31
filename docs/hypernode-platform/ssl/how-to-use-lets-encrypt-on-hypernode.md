@@ -86,7 +86,7 @@ A 403 in this log means the block is in Nginx. If the renewal reports a 403 but 
 
 #### Allowing validation in Cloudflare
 
-Create a custom rule with this expression and the action **Skip** > **All remaining custom rules**, and place it first in the list:
+Create a custom rule within Cloudflare with this expression and the action **Skip** > **All remaining custom rules**, and place it first in the list:
 
 ```text
 starts_with(http.request.uri.path, "/.well-known/acme-challenge/")
