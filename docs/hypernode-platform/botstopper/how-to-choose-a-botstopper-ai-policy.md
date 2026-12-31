@@ -16,7 +16,7 @@ Start with [How to Use Botstopper on Hypernode](./how-to-use-botstopper.md) if y
 
 ## Set the AI Policy
 
-The default AI policy is `moderate`. Change it with:
+The default AI policy is `moderate`. Hypernodes that already had Botstopper enabled without choosing an AI policy when this became the default stay on `aggressive`. Change it with:
 
 ```bash
 hypernode-systemctl settings botstopper_ai_policy aggressive
