@@ -16,7 +16,7 @@ Start with [How to Use Botstopper on Hypernode](./how-to-use-botstopper.md) if y
 
 ## Set the AI Policy
 
-The default AI policy is `aggressive`. Change it with:
+The default AI policy is `moderate`. Hypernodes that already had Botstopper enabled without choosing an AI policy when this became the default stay on `aggressive`. Change it with:
 
 ```bash
 hypernode-systemctl settings botstopper_ai_policy aggressive
@@ -46,7 +46,7 @@ A bot that sends a real `Claude-User` user agent from a random IP is not verifie
 
 ## Which Policy Should You Choose
 
-Choose `aggressive` if you want no AI bots fetching your webshop at all. This is the default. Choose `moderate` if you want to stop AI training crawlers while keeping AI search results and AI tools that people use to open or summarize your pages working. Choose `permissive` if AI traffic is welcome, including training crawlers, as long as the bot is documented and verified.
+Choose `aggressive` if you want no AI bots fetching your webshop at all. Choose `moderate` if you want to stop AI training crawlers while keeping AI search results and AI tools that people use to open or summarize your pages working. This is the default. Choose `permissive` if AI traffic is welcome, including training crawlers, as long as the bot is documented and verified.
 
 ## What Stays the Same in Every Policy
 
